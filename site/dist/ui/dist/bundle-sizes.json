@@ -16,11 +16,11 @@
     "gzip": 52205
   },
   "themes/colibri.css": {
-    "bytes": 136290,
-    "gzip": 24941
+    "bytes": 136446,
+    "gzip": 25006
   },
   "colibri-ui.min.css": {
-    "bytes": 127606,
-    "gzip": 21067
+    "bytes": 127681,
+    "gzip": 21083
   }
 }
