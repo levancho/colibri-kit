@@ -26,6 +26,7 @@ node tools/native-docs.mjs >/dev/null
 node tools/native-code.mjs >/dev/null
 # The download must match these templates. Build it rather than publish a stale JAR.
 python3 tools/package-java-download.py
+python3 tools/package-skill-downloads.py
 cp packages/colibri-css/dist/*.css site/dist/css/
 cp packages/colibri-css/dist/bundle-sizes.json site/dist/css/
 cp -R themes src freemarker thymeleaf dist site/dist/ui/

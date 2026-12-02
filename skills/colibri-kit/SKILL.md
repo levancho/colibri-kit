@@ -1,7 +1,8 @@
 ---
 name: colibri-kit
-description: Build and maintain interfaces with Colibri Kit components, CSS tokens, layouts and themes. Use when the user requests Colibri or the project already uses Colibri CSS or UI. Covers HTML, React, FreeMarker and Thymeleaf without adding Tailwind.
-version: 1.6.0
+description: Build and maintain interfaces with Colibri Kit components, CSS tokens, layouts and themes. Use when the user requests Colibri or the project already uses Colibri CSS or UI. Covers HTML, React, FreeMarker, Thymeleaf and Colibri Grid, including editable virtual grids, without adding Tailwind.
+metadata:
+  version: "1.7.0"
 license: MIT
 ---
 # Colibri Kit
@@ -11,7 +12,7 @@ Colibri Kit is a UI library for web applications. It combines reusable component
 - **Colibri CSS** (`packages/colibri-css/dist/colibri.css`): one stylesheet with cascade layers, OKLCH `--c-*` tokens, `light-dark()` dark mode, fluid type/space, layout primitives (`.stack .cluster .grid .split .switcher .center .cover .frame .reel .bleed .container .prose`) and a few components (`.btn .card .badge .field .callout`).
 - **Colibri UI** (`src/`, `themes/colibri.css`, `freemarker/ui.ftl`): headless behaviour with keyboard, focus and ARIA support. Mark a root with `data-ui="name"`, its pieces with `data-ui-part="part"`. Works in plain HTML, FreeMarker and React.
 
-Repo: https://github.com/levancho/colibri-kit · Docs and live examples: https://colibri.l3v.ai
+Repo: https://github.com/levancho/colibri-kit · Docs and live examples: https://colibri-kit.io
 
 Read only the references needed for the task: [components](reference/components.md) for names and parts, [tokens](reference/tokens.md) for styles and layout, [theme packs](reference/theme-packs.md) for theming, and [maintenance](reference/maintenance.md) for composition, overrides, interactive demos and maintainer checks. These files ship with the skill; do not assume the full repository is installed beside it.
 
@@ -150,7 +151,11 @@ Define `.revenue-value { font-size: var(--c-text-2xl); }` in the application sty
 
 **Dialog / confirm**: `dialog` above; destructive confirmations use `alert-dialog`; side panels `sheet` / `drawer`; toasts `toaster`.
 
-## 8. Do / don't
+## 8. Colibri Grid
+
+Read [grid integration](reference/grid.md) when building editable, virtualized, grouped or tree grids, custom cell renderers/editors, or spreadsheet-style clipboard workflows. Choose the packaged React grid, the full application workbench, or the existing `datatable` deliberately: they have different APIs and loading requirements. Preserve stable row IDs, controlled ownership, typed validation, clipboard batch semantics and renderer cleanup. Do not replace the library with AG Grid or another grid dependency.
+
+## 9. Do / don't
 
 - Do: semantic elements, primitives + custom properties, `data-*` variants, tokens, one `data-ui` per behaviour.
 - Class names: Colibri CSS owns `.card`, `.stack`, `.center`, `.badge`, `.flow`, `.muted` and the rest of the list in `reference/tokens.md`. Never reuse them for unrelated application classes; run `colibri collisions app.css` after writing application CSS (it also catches compound selectors such as `div.card`). The prefixed stylesheet (`colibri.prefixed.css`, `.c-*`) renames the core stylesheet only: theme packs, application components, the React adapter and the server templates still emit `btn`, `card`, `stack`, so do not combine it with those.

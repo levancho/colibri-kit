@@ -1,6 +1,6 @@
 {
   "name": "@colibri-kit/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Colibri UI: headless, unstyled, framework-agnostic UI primitives",
   "homepage": "https://colibri-kit.io",
   "repository": {
@@ -23,7 +23,10 @@
     "no-build",
     "freemarker",
     "thymeleaf",
-    "react"
+    "react",
+    "data-grid",
+    "grid",
+    "virtualization"
   ],
   "publishConfig": {
     "access": "public"
@@ -45,7 +48,10 @@
     "./core/*.js": "./src/core/*.js",
     "./elements/*": "./src/elements/*.js",
     "./elements/*.js": "./src/elements/*.js",
-    "./react/grid": { "types": "./src/react/grid.d.ts", "default": "./src/react/grid.js" },
+    "./react/grid": {
+      "types": "./src/react/grid.d.ts",
+      "default": "./src/react/grid.js"
+    },
     "./react": "./src/react/index.js",
     "./themes/*": "./themes/*",
     "./min": "./dist/colibri-ui.min.js",
@@ -118,7 +124,8 @@
     "docs/java-templates.md",
     "packages/colibri-css/dist",
     "starters",
-    "docs/getting-started.md"
+    "docs/getting-started.md",
+    "docs/react-grid.md"
   ],
   "engines": {
     "node": ">=20"
