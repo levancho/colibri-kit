@@ -1,0 +1,85 @@
+/* React Native page: the component list by category on one side, a phone running the chosen demo on the other. */
+/* The phone column has a fixed width: an auto track would grow to the demo's intrinsic width and squeeze the list out. */
+.np { display: grid; grid-template-columns: minmax(0, 1fr) min(24.5rem, 42vw); gap: var(--c-space-xl); align-items: start; padding-block: var(--c-space-l) var(--c-space-2xl); }
+@media (width < 60rem) { .np { grid-template-columns: minmax(0, 1fr); justify-items: center; } .np-copy { justify-self: stretch; } }
+.np-copy { --gap: var(--c-space-l); min-inline-size: 0; }
+.np-intro { --gap: var(--c-space-s);
+  & h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem); line-height: 1.05; letter-spacing: -.035em; }
+  & .lede { font-size: var(--c-text-md); color: var(--c-muted); max-inline-size: 60ch; }
+  & .lede b { color: var(--c-fg); } }
+.np-code { margin: 0; padding: var(--c-space-s) var(--c-space-m); overflow-x: auto; border-radius: var(--c-radius); border: 1px solid oklch(30% .03 280); background: oklch(17% .025 280); color: oklch(88% .05 190); font-family: var(--c-font-mono); font-size: var(--c-text-xs); line-height: 1.7; }
+.np-search input { inline-size: 100%; }
+.np-catalog { --gap: var(--c-space-l); }
+.np-group { display: grid; gap: var(--c-space-2xs);
+  & h2 { font-size: var(--c-text-lg); letter-spacing: -.015em; scroll-margin-block-start: calc(var(--kb-h, 56px) + var(--c-space-m)); }
+  & > p { font-size: var(--c-text-sm); } }
+.np-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13.5rem, 100%), 1fr)); gap: var(--c-space-xs); padding-block-start: var(--c-space-2xs); }
+.np-card { display: grid; align-content: start; gap: .2em; padding: var(--c-space-s); border: 1px solid var(--c-line); border-radius: var(--c-radius); background: var(--c-surface); color: var(--c-fg); text-decoration: none;
+  transition: border-color var(--c-dur-fast) var(--c-ease), box-shadow var(--c-dur) var(--c-ease), transform var(--c-dur-fast) var(--c-ease);
+  & b { font-size: var(--c-text-sm); color: var(--c-accent); }
+  & span { font-size: var(--c-text-xs); line-height: 1.45; color: var(--c-muted); }
+  &:hover { border-color: color-mix(in oklch, var(--c-accent) 50%, var(--c-line)); box-shadow: var(--c-shadow); transform: translateY(-1px); }
+  &[aria-current] { border-color: var(--c-accent); background: var(--c-accent-soft); box-shadow: 0 0 0 3px var(--c-accent-soft); } }
+.np-side { position: sticky; inset-block-start: calc(var(--kb-h, 56px) + var(--c-space-s)); display: grid; gap: var(--c-space-xs); min-inline-size: 0; scroll-margin-block-start: calc(var(--kb-h, 56px) + var(--c-space-s)); }
+@media (width < 60rem) { .np-side { position: static; inline-size: min(24.5rem, 100%); } }
+.np-tabs { justify-self: center; display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--c-radius); border: 1px solid var(--c-line); background: var(--c-sunken);
+  & button { min-block-size: 2rem; padding: .2em 1.2em; border: 0; border-radius: calc(var(--c-radius) - 3px); background: transparent; color: var(--c-muted); font: inherit; font-size: var(--c-text-xs); font-weight: 600; cursor: pointer; }
+  & button[aria-pressed=true] { background: var(--c-surface); color: var(--c-fg); box-shadow: var(--c-shadow-s); } }
+.np-phone, .np-codebox { block-size: min(48rem, calc(100svh - var(--kb-h, 56px) - 2 * var(--c-space-s) - 2.9rem)); min-block-size: 30rem; }
+@media (width < 60rem) { .np-phone, .np-codebox { block-size: 44rem; } }
+.np-phone { padding: .7rem; border-radius: 3rem; background: oklch(20% .02 280); box-shadow: var(--c-shadow-l), inset 0 0 0 2px oklch(38% .02 280); }
+.np-phone[hidden], .np-codebox[hidden] { display: none; }
+.np-screen { display: block; inline-size: 100%; block-size: 100%; border: 0; border-radius: 2.35rem; background: var(--c-bg); }
+.np-codebox { display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; border-radius: var(--c-radius-l); border: 1px solid oklch(30% .03 280); background: oklch(17% .025 280); color: oklch(92% .01 280); color-scheme: dark; box-shadow: var(--c-shadow-l); }
+.np-codebar { display: flex; align-items: center; justify-content: space-between; gap: var(--c-space-s); padding: var(--c-space-xs) var(--c-space-s); border-block-end: 1px solid oklch(30% .03 280); font-size: var(--c-text-sm); font-weight: 600; }
+.np-source { margin: 0; padding: var(--c-space-s); overflow: auto; font-family: var(--c-font-mono); font-size: var(--c-text-xs); line-height: 1.65; color: oklch(88% .05 190); tab-size: 2;
+  &:focus-visible { outline: 2px solid oklch(72% .16 250); outline-offset: -2px; } }
+
+/* Light and Full: the two ways to install, side by side */
+.np-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: var(--c-space-s); }
+.np-option { display: grid; align-content: start; gap: var(--c-space-xs); min-inline-size: 0; padding: var(--c-space-m); border: 1px solid var(--c-line); border-radius: var(--c-radius-l); background: var(--c-surface);
+  & h2 { display: flex; flex-wrap: wrap; align-items: center; gap: .35em .5em; font-size: var(--c-text-lg); letter-spacing: -.015em; }
+  & .badge { white-space: nowrap; }
+  & p { font-size: var(--c-text-sm); }
+  & .np-code { white-space: pre-wrap; overflow-wrap: anywhere; } }
+.np-filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--c-space-xs); & .np-search { flex: 1 1 14rem; } & .np-tabs { justify-self: auto; } }
+.np-needs { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; font-size: var(--c-text-xs); color: var(--c-muted); }
+.np-req { font-size: .7rem; font-weight: 600; color: var(--c-accent); }
+
+/* The two sections of Colibri React Native: Documentation and Components */
+.np-sections { position: sticky; inset-block-start: var(--kb-h, 56px); z-index: 20; border-block-end: 1px solid var(--c-line); background: color-mix(in oklch, var(--c-bg) 88%, transparent); backdrop-filter: blur(10px);
+  & > div { display: flex; align-items: center; gap: var(--c-space-xs); min-block-size: 3rem; overflow-x: auto; }
+  & b { margin-inline-end: var(--c-space-s); font-size: var(--c-text-sm); letter-spacing: -.01em; white-space: nowrap; }
+  & a { padding: .4em .9em; border-radius: var(--c-radius-full); color: var(--c-muted); font-size: var(--c-text-sm); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  & a:hover { color: var(--c-fg); background: var(--c-sunken); }
+  & a[aria-current] { color: var(--c-brand-fg); background: var(--c-accent); } }
+.np-side { inset-block-start: calc(var(--kb-h, 56px) + 3rem + var(--c-space-s)); }
+.np-phone, .np-codebox { block-size: min(48rem, calc(100svh - var(--kb-h, 56px) - 3rem - 2 * var(--c-space-s) - 2.9rem)); }
+.np-intro h1 { font-size: var(--c-text-2xl); }
+
+/* Documentation page: contents on the left, the guide and API reference on the right */
+.nd { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--c-space-xl); align-items: start; padding-block: var(--c-space-l) var(--c-space-2xl); }
+@media (width < 60rem) { .nd { grid-template-columns: minmax(0, 1fr); } .nd-toc { position: static; max-block-size: none; } }
+.nd-toc { position: sticky; inset-block-start: calc(var(--kb-h, 56px) + 3rem + var(--c-space-m)); display: grid; gap: .1rem; max-block-size: calc(100svh - var(--kb-h, 56px) - 3rem - 2 * var(--c-space-m)); overflow-y: auto; font-size: var(--c-text-sm);
+  & b { padding-block: var(--c-space-xs) .2rem; font-size: var(--c-text-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--c-muted); }
+  & a { padding: .25em .6em; border-radius: var(--c-radius-s); color: var(--c-fg); text-decoration: none; }
+  & a:hover { background: var(--c-sunken); color: var(--c-accent); }
+  & #nd-toc-groups { display: grid; gap: .1rem; } }
+.nd-main { max-inline-size: none; min-inline-size: 0;
+  & section { scroll-margin-block-start: calc(var(--kb-h, 56px) + 3rem + var(--c-space-m)); }
+  & > section { padding-block: 0; }
+  & > section + section { margin-block-start: var(--c-space-xl); }
+  & h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem); line-height: 1.05; letter-spacing: -.035em; }
+  & .lede { font-size: var(--c-text-lg); color: var(--c-muted); max-inline-size: 62ch; }
+  & table { inline-size: 100%; font-size: var(--c-text-sm); }
+  & .np-option h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; margin: 0; font-size: var(--c-text-md); } }
+.nd-group { margin-block-start: var(--c-space-l); scroll-margin-block-start: calc(var(--kb-h, 56px) + 3rem + var(--c-space-m)); }
+.nd-item { margin-block-start: var(--c-space-m); padding: var(--c-space-m); border: 1px solid var(--c-line); border-radius: var(--c-radius); background: var(--c-surface); scroll-margin-block-start: calc(var(--kb-h, 56px) + 3rem + var(--c-space-m)); overflow-x: auto;
+  & h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6em; margin: 0; font-size: var(--c-text-md); }
+  & h4 small { font-weight: 400; color: var(--c-muted); }
+  & .np-code { white-space: pre-wrap; overflow-wrap: anywhere; } }
+.nd-demo { margin-inline-start: auto; font-size: var(--c-text-xs); font-weight: 600; }
+.nd-props { margin-block-start: var(--c-space-xs);
+  & td, & th { vertical-align: top; }
+  & td:nth-child(2) code { white-space: normal; overflow-wrap: anywhere; }
+  & small { color: var(--c-bad); } }

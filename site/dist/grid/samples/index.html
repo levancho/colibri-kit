@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Grid samples · Colibri Kit</title>
+    <link rel="stylesheet" href="/css/colibri.css">
+    <link rel="stylesheet" href="/ui/themes/colibri.css" />
+    <link rel="stylesheet" href="../grid.css" />
+    <link rel="stylesheet" href="../workbench.css" />
+    <link rel="stylesheet" href="../examples/trading/trading.css" />
+    <link rel="stylesheet" href="gallery.css" />
+
+    <link rel="stylesheet" href="/ui/themes/packs/index.css">
+    <link rel="stylesheet" href="/kitchen-sink/examples/kit-bar.css">
+    <link rel="stylesheet" href="/grid/kit-page.css">
+    <script src="/grid/kit-theme.js"></script>
+    <script type="module" src="/grid/kit-page.js"></script>
+  <link rel="stylesheet" href="/grid/kit-grid-theme.css">
+  </head>
+  <body class="ui-root">
+    <a class="grid-skip" href="#grid-content">Skip to grid content</a>
+    <header class="kbar" data-active="grid">
+      <button type="button" class="kbar-btn kbar-icon" data-kbar-tool id="theme" aria-label="Toggle dark mode">◐</button>
+  <div data-kbar-custom data-title="Theme" hidden><label>Theme pack <select id="kit-theme" aria-label="Theme pack"><option value="">Colibri</option><option value="glacier">Glacier</option><option value="ember">Ember</option><option value="midnight">Midnight</option></select></label></div>
+    </header>
+    <nav class="kbar-sub" aria-label="Colibri Grid">
+      <a data-section="samples" href="/grid/samples/" aria-current="page">Samples</a>
+      <a data-section="trading" href="#trading-desk">Trading desk</a>
+    </nav>
+    <div class="studio">
+      <aside>
+        <div class="railhead">
+          <h2>Examples</h2>
+          <span id="total"></span>
+        </div>
+        <label class="sample-filter"
+          ><span aria-hidden="true">⌕</span
+          ><input id="find" type="search" aria-label="Search examples" placeholder="Search"
+        /></label>
+        <nav id="samples" aria-label="Grid samples"></nav>
+      </aside>
+      <main id="grid-content" tabindex="-1">
+        <div class="gallery-preview">
+          <div class="kpage-head">
+            <div id="crumb" class="kpage-eyebrow"></div>
+            <h1></h1>
+            <p id="description"></p>
+          </div>
+          <div class="preview-tabs" role="tablist" aria-label="Example framework">
+            <a id="preview-html" role="tab" aria-controls="stage" href="#">HTML</a>
+            <a id="preview-react" role="tab" aria-controls="stage" href="#">React</a>
+          </div>
+          <section id="stage" role="tabpanel" aria-labelledby="preview-html"></section>
+        </div>
+        <details id="source" class="sink-code" open>
+          <summary>Source code</summary>
+          <div class="sink-code-tabs" data-ui="tabs">
+            <div data-ui-part="list" aria-label="Source language"></div>
+          </div>
+        </details>
+      </main>
+    </div>
+    <script src="../grid.js"></script>
+    <script type="module" src="gallery.js"></script>
+  </body>
+</html>
