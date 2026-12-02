@@ -18,11 +18,11 @@ The templates are published on Maven Central. Add the dependency to your applica
 <dependency>
   <groupId>ai.l3v.colibri</groupId>
   <artifactId>colibri-templates</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
-Gradle: `implementation("ai.l3v.colibri:colibri-templates:0.1.0")`.
+Gradle: `implementation("ai.l3v.colibri:colibri-templates:0.2.0")`.
 
 The artifact holds the FreeMarker macros and Thymeleaf fragments under `templates/colibri/` and no Java classes, so
 it brings no transitive dependencies; your application supplies the template engine. To use an unreleased revision,

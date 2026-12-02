@@ -1,4 +1,8 @@
 # Changelog
+## 1.7.0 (2026-12-02)
+- Colibri Grid: choose the packaged React grid, the full workbench/gallery source, an ordinary datatable, or Java table templates according to the actual integration contract.
+- New standalone grid reference covers controlled rows, stable IDs, custom cells/editors, validation, clipboard batches, virtualization, grouping/tree workbench setup and cleanup.
+- Updated skill discovery and primary documentation URL. Skill version metadata now uses the Agent Skills `metadata` field.
 ## 1.6.0 (2026-11-14)
 - React Native is two packages: `@colibri-kit/native-core` (no dependencies) and `@colibri-kit/native-full` (includes Core; gestures, SVG charts and icons, safe areas). Documentation is at colibri-kit.io/native/docs/.
 ## 1.5.0 (2026-11-14)

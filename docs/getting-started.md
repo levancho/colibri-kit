@@ -16,10 +16,10 @@ python3 -m http.server 8080
 No installer at all? Link the published files from a CDN, pinned to a version:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@colibri-kit/css@0.1.0/dist/colibri.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@colibri-kit/ui@0.1.0/themes/colibri.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@colibri-kit/css@0.1.0/dist/colibri-ui-bridge.css">
-<script type="module" src="https://cdn.jsdelivr.net/npm/@colibri-kit/ui@0.1.0/dist/lazy/auto-lazy.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@colibri-kit/css@0.2.0/dist/colibri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@colibri-kit/ui@0.2.0/themes/colibri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@colibri-kit/css@0.2.0/dist/colibri-ui-bridge.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@colibri-kit/ui@0.2.0/dist/lazy/auto-lazy.js"></script>
 <body class="ui-root">
 ```
 

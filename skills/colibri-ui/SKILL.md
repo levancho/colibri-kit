@@ -30,6 +30,12 @@ markup rules, and every component/block name. Do not guess names: run `colibri s
   `subagent`, `confirmation`, `checkpoint`, `context`, `file-tree`, `queue`).
 - Layout wrappers are classes, never new `data-ui` names.
 
+## Colibri Grid
+
+For an editable virtual React grid, import `{ ColibriGrid }` from `@colibri-kit/ui/react/grid`, and load `@colibri-kit/ui/themes/colibri.css` plus `@colibri-kit/ui/themes/grid.css`. It requires React 18+. Use stable row IDs, explicit editable columns and either controlled `rows` with `onRowsChange` or initial `defaultRows`. Native `renderCell` / `renderEditor` hooks belong to this React API; they differ from the full workbench's cell factories. The simple `datatable` is still the choice for an existing semantic table with sorting/search/paging.
+
+The full-grid, tree, trading, inventory and directory applications have runnable HTML/React examples and source dependencies at https://colibri-kit.io/grid/samples/. `ColibriWorkbenchGrid` is a source-distributed example wrapper around the shared workbench controller; it is not the package's `ColibriGrid` export. Inspect its source and copy its required files if choosing that integration. See https://github.com/levancho/colibri-kit/blob/main/skills/colibri-kit/reference/grid.md for the complete contract, or `skills/colibri-kit/reference/grid.md` in a checkout. Do not invent `data-ui="grid"` or an npm workbench export.
+
 ## 4. Theming
 - Include `themes/colibri.css` (+ `themes/motion.css`) and put `class="ui-root"` on the app root.
 - Override tokens only: `:root{--ui-primary:…;--ui-radius:…}` or on any container to scope. Dark mode:

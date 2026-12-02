@@ -7,10 +7,10 @@ npx -p @colibri-kit/ui colibri init --starter
 python3 -m http.server 8080</code></pre>
 <p><code>npx</code> downloads <code>@colibri-kit/ui</code> from npm, runs its <code>colibri</code> command once and leaves nothing installed. (Always write <code>-p @colibri-kit/ui</code>: the unscoped name <code>colibri</code> on npm is an unrelated package.) To work from a checkout instead, clone <a href="https://github.com/levancho/colibri-kit">the repository</a> and run <code>node ../colibri-kit/bin/colibri.mjs init --starter</code>.</p>
 <p>No installer at all? Link the published files from a CDN, pinned to a version:</p>
-<pre class="code"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@colibri-kit/css@0.1.0/dist/colibri.css&quot;&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@colibri-kit/ui@0.1.0/themes/colibri.css&quot;&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@colibri-kit/css@0.1.0/dist/colibri-ui-bridge.css&quot;&gt;
-&lt;script type=&quot;module&quot; src=&quot;https://cdn.jsdelivr.net/npm/@colibri-kit/ui@0.1.0/dist/lazy/auto-lazy.js&quot;&gt;&lt;/script&gt;
+<pre class="code"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@colibri-kit/css@0.2.0/dist/colibri.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@colibri-kit/ui@0.2.0/themes/colibri.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@colibri-kit/css@0.2.0/dist/colibri-ui-bridge.css&quot;&gt;
+&lt;script type=&quot;module&quot; src=&quot;https://cdn.jsdelivr.net/npm/@colibri-kit/ui@0.2.0/dist/lazy/auto-lazy.js&quot;&gt;&lt;/script&gt;
 &lt;body class=&quot;ui-root&quot;&gt;</code></pre>
 <p>Open http://localhost:8080/. You get a settings form with local persistence, a keyboard-operable dialog, a dark-mode switch, and application-owned CSS. No <code>npm install</code> into your project and no library build is needed for this route. The form uses browser storage, not a backend; replace its save handler with your authenticated API request for shared data.</p>
 <p><code>init</code> copies the CSS distribution, core controllers, custom elements, themes, FreeMarker macros and Thymeleaf fragments into <code>colibri/</code>. <code>--dir assets/colibri</code> changes the destination and the starter&#x27;s links. Run it from the directory your server exposes as its static root. URLs in the starter are relative, so it can run below an application path as well as at <code>/</code>.</p>
@@ -73,6 +73,8 @@ node path/to/bin/colibri.mjs collisions app.css --strict</code></pre>
 <p>Colibri CSS and Colibri UI each accept the other&#x27;s words, so markup does not depend on which layer styles an element:</p>
 <table><thead><tr><th>Meaning</th><th>Colibri CSS (canonical)</th><th>Colibri UI (canonical)</th><th>Accepted by both</th></tr></thead><tbody><tr><td>success</td><td><code>data-tone="ok"</code></td><td><code>data-tone="success"</code></td><td>yes</td></tr><tr><td>warning</td><td><code>data-tone="warn"</code></td><td><code>data-tone="warning"</code></td><td>yes</td></tr><tr><td>error</td><td><code>data-tone="bad"</code></td><td><code>data-tone="danger"</code></td><td>yes</td></tr><tr><td>destructive action</td><td><code>data-variant="danger"</code></td><td><code>data-variant="destructive"</code></td><td>yes</td></tr></tbody></table>
 <h2>Events and controller API</h2>
+<h2 id="agent-skills">Agent skills</h2>
+<p>Download the <a href="/downloads/colibri-kit-skill-0.2.0.zip" download>Colibri Kit agent skill</a> or the focused <a href="/downloads/colibri-ui-skill-0.2.0.zip" download>Colibri UI skill</a>. The Kit skill includes grid integration guidance, editable React examples, workbench setup, Java template boundaries and validation recipes. Each archive contains its own <code>SKILL.md</code> and required references.</p>
 <p><code>node path/to/bin/colibri.mjs docs &lt;name&gt;</code> lists every event a component dispatches, the keys of <code>event.detail</code>, whether it is cancelable, and the members of its controller. These are read from the controllers at build time, so they match the code. The same table is in the registry (<code>events</code>, <code>api</code>) and in the agent skill reference.</p>
 <pre class="code"><code>import { controllers } from &quot;./colibri/core/util.js&quot;;   // also exported by auto.js and auto-lazy.js
 

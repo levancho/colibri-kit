@@ -239,12 +239,12 @@ createTabs(document.querySelector("#settings"));</code></pre>
     <p class="section-intro"><a href="/getting-started.html">Install a working starter, customize it and connect your application →</a></p>
     <h3>1. Add it to your project</h3>
     <div data-ui="tabs" class="codetabs" data-default-value="html" data-sync="lang" id="ct-install"><div data-ui-part="list" aria-label="Install: choose a language"><button type="button" data-ui-part="trigger" data-value="html">HTML</button><button type="button" data-ui-part="trigger" data-value="react">React</button><button type="button" data-ui-part="trigger" data-value="ftl">FreeMarker</button><button type="button" data-ui-part="trigger" data-value="thymeleaf">Thymeleaf</button></div><div data-ui-part="panel" data-value="html"><button type="button" class="copy" data-copy aria-label="Copy HTML code">Copy</button><pre class="code"><code>&lt;!-- 1. the look --&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@colibri-kit/css@0.1.0/dist/colibri.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@colibri-kit/css@0.2.0/dist/colibri.css&quot;&gt;
 &lt;!-- 2. component styling + shared tokens --&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@colibri-kit/ui@0.1.0/themes/colibri.css"&gt;
-&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@colibri-kit/css@0.1.0/dist/colibri-ui-bridge.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@colibri-kit/ui@0.2.0/themes/colibri.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@colibri-kit/css@0.2.0/dist/colibri-ui-bridge.css"&gt;
 &lt;!-- 3. behaviour: every data-ui element wires itself; only the controllers in use are downloaded --&gt;
-&lt;script type=&quot;module&quot; src=&quot;https://cdn.jsdelivr.net/npm/@colibri-kit/ui@0.1.0/dist/lazy/auto-lazy.js&quot;&gt;&lt;/script&gt;
+&lt;script type=&quot;module&quot; src=&quot;https://cdn.jsdelivr.net/npm/@colibri-kit/ui@0.2.0/dist/lazy/auto-lazy.js&quot;&gt;&lt;/script&gt;
 &lt;!-- 4. on your page --&gt;
 &lt;body class=&quot;ui-root&quot;&gt;</code></pre></div><div data-ui-part="panel" data-value="thymeleaf"><button type="button" class="copy" data-copy aria-label="Copy Thymeleaf code">Copy</button><pre class="code"><code>&lt;!-- Maven: choose the engine for your application. --&gt;
 &lt;dependency&gt;
@@ -254,7 +254,7 @@ createTabs(document.querySelector("#settings"));</code></pre>
 &lt;dependency&gt;
   &lt;groupId&gt;ai.l3v.colibri&lt;/groupId&gt;
   &lt;artifactId&gt;colibri-templates&lt;/artifactId&gt;
-  &lt;version&gt;0.1.0&lt;/version&gt;
+  &lt;version&gt;0.2.0&lt;/version&gt;
 &lt;/dependency&gt;
 &lt;link rel=&quot;stylesheet&quot; th:href=&quot;@{/css/colibri.css}&quot;&gt;
 &lt;link rel=&quot;stylesheet&quot; th:href=&quot;@{/ui/themes/colibri.css}&quot;&gt;
